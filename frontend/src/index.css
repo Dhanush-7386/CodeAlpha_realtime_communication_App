@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "SF Pro Display", "Segoe UI", sans-serif;
+  --color-ink-950: #07070b;
+  --color-ink-900: #0d0d14;
+  --color-ink-850: #12121b;
+  --color-ink-800: #171722;
+  --color-ink-700: #242433;
+  --color-violet-400: #9d8cff;
+  --color-violet-500: #806dff;
+  --color-cyan-400: #65e6df;
+}
+
+:root {
+  color: #f7f7fb;
+  background: #07070b;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --surface-border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #07070b;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  color: white;
+  background: rgba(128, 109, 255, 0.55);
+}
+
+.app-background {
+  background:
+    radial-gradient(circle at 14% 12%, rgba(128, 109, 255, 0.14), transparent 28rem),
+    radial-gradient(circle at 85% 90%, rgba(101, 230, 223, 0.08), transparent 30rem),
+    #07070b;
+}
+
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+}
+
+.glass {
+  border: 1px solid var(--surface-border);
+  background: rgba(18, 18, 27, 0.72);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(24px);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #9d8cff;
+  outline-offset: 3px;
+}
+
+.video-grid {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 720px) {
+  .video-grid[data-count="2"],
+  .video-grid[data-count="3"],
+  .video-grid[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .video-grid[data-count="3"] > :first-child {
+    grid-row: span 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
